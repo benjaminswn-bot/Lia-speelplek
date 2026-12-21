@@ -26,7 +26,7 @@
 html{scroll-behavior:smooth;overscroll-behavior:none}
 body{
   margin:0;font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;color:var(--ink);
-  min-height:100dvh;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  min-height:100vh;min-height:100dvh;user-select:none;-webkit-user-select:none;touch-action:manipulation;
   /* Kindveilig: geen veeg-terug/pull-to-refresh die Lia uit de
      speelplek haalt, en geen lang-drukmenu (delen/bewaren) op
      plaatjes waar ze per ongeluk uit kan tikken. */
@@ -134,7 +134,7 @@ img{-webkit-user-drag:none;user-drag:none}
 }
 .stage{
   margin-top:16px;background:rgba(255,255,255,.72);border:5px solid #fff;border-radius:34px;
-  box-shadow:0 16px 34px rgba(45,58,95,.14);padding:20px 16px 24px;min-height:58dvh;
+  box-shadow:0 16px 34px rgba(45,58,95,.14);padding:20px 16px 24px;min-height:58vh;min-height:58dvh;
   position:relative;overflow:hidden;
 }
 .prompt{
@@ -199,7 +199,7 @@ img{-webkit-user-drag:none;user-drag:none}
   border:6px solid #fff;position:relative;
   box-shadow:0 8px 0 rgba(45,58,95,.16),inset 0 -12px 20px rgba(0,0,0,.15),inset 0 12px 18px rgba(255,255,255,.5);
 }
-.color-blob .face{position:absolute;inset:0;display:grid;place-items:center;font-size:44px}
+.color-blob .face{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;font-size:44px}
 .color-blob:active{transform:scale(.92)}
 .size-choice{background:none;border:0;line-height:1;padding:10px;min-width:76px;min-height:76px}
 .shadow-choice{
@@ -211,7 +211,7 @@ img{-webkit-user-drag:none;user-drag:none}
 
 /* ballonnen */
 .balloon-sky{
-  position:relative;height:62dvh;min-height:420px;border-radius:26px;overflow:hidden;
+  position:relative;height:62vh;height:62dvh;min-height:420px;border-radius:26px;overflow:hidden;
   background:linear-gradient(#aee3ff,#e8f9ff 70%,#d8f5d0);border:4px solid #fff;
 }
 .balloon-sky .cloud{position:absolute;font-size:52px;opacity:.9}
@@ -227,7 +227,7 @@ img{-webkit-user-drag:none;user-drag:none}
 }
 .balloon .knot{display:block;width:0;height:0;margin:-2px auto 0;border-left:8px solid transparent;border-right:8px solid transparent}
 .balloon .string{display:block;width:3px;height:56px;margin:0 auto;background:repeating-linear-gradient(#8a97b5 0 6px,transparent 6px 12px)}
-@keyframes rise{from{transform:translateY(30px)}to{transform:translateY(-78dvh)}}
+@keyframes rise{from{transform:translateY(30px)}to{transform:translateY(-78vh);transform:translateY(-78dvh)}}
 .pop-count{
   position:absolute;top:12px;right:14px;background:#fff;border:4px solid var(--yellow);
   border-radius:999px;padding:2px 18px;font-size:26px;font-weight:800;z-index:5;
@@ -240,7 +240,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .mem-inner{display:block;position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
 .mem-card.flipped .mem-inner{transform:rotateY(180deg)}
 .mem-face{
-  position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;
+  position:absolute;top:0;right:0;bottom:0;left:0;border-radius:22px;display:grid;place-items:center;
   backface-visibility:hidden;-webkit-backface-visibility:hidden;border:5px solid #fff;
   box-shadow:0 6px 0 rgba(45,58,95,.15);
 }
@@ -296,7 +296,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .tool-btn.active{background:var(--yellow)}
 .tool-btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(45,58,95,.18)}
 #drawCanvas{
-  width:100%;height:min(48dvh,520px);display:block;background:#fff;border-radius:24px;
+  width:100%;height:min(48vh,520px);height:min(48dvh,520px);display:block;background:#fff;border-radius:24px;
   border:4px solid #e3eaf6;touch-action:none;
 }
 .paint-svg{width:min(640px,100%);display:block;margin:0 auto}
@@ -324,7 +324,7 @@ img{-webkit-user-drag:none;user-drag:none}
 
 /* versleep dieren */
 .meadow{
-  position:relative;height:62dvh;min-height:430px;border-radius:26px;overflow:hidden;border:4px solid #fff;
+  position:relative;height:62vh;height:62dvh;min-height:430px;border-radius:26px;overflow:hidden;border:4px solid #fff;
   background:linear-gradient(#aee3ff 0 52%,#b8ecb0 52% 100%);
 }
 .meadow .sun{position:absolute;top:14px;left:18px;font-size:64px}
@@ -382,7 +382,7 @@ img{-webkit-user-drag:none;user-drag:none}
   border:3px dashed #b9c6de;border-radius:12px;padding:0;position:relative;overflow:hidden;
   background:#f6f9fe;min-height:34px;
 }
-.puzzle-slot .ghost{position:absolute;inset:0;background-repeat:no-repeat;opacity:.2}
+.puzzle-slot .ghost{position:absolute;top:0;right:0;bottom:0;left:0;background-repeat:no-repeat;opacity:.2}
 .puzzle-board.no-ghost .ghost{opacity:0}
 .puzzle-slot.filled{border-style:solid;border-color:#8fe6ab}
 .puzzle-slot.filled .ghost{opacity:1}
@@ -394,7 +394,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .puzzle-piece.selected{outline:5px solid var(--yellow);outline-offset:1px}
 .puzzle-piece.placed{visibility:hidden;pointer-events:none}
 .puzzle-peek{
-  position:absolute;inset:0;border-radius:18px;background-size:cover;background-position:center;
+  position:absolute;top:0;right:0;bottom:0;left:0;border-radius:18px;background-size:cover;background-position:center;
   z-index:8;pointer-events:none;
 }
 
@@ -423,8 +423,8 @@ img{-webkit-user-drag:none;user-drag:none}
   border-radius:24px;overflow:hidden;border:4px solid #e3eaf6;background:#fff;
   box-shadow:0 10px 22px rgba(45,58,95,.12);
 }
-.paint-wrap .paint-svg{position:absolute;inset:0;width:100%;height:100%}
-#paintCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.paint-wrap .paint-svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
+#paintCanvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;touch-action:none}
 .paint-wrap.fill-mode #paintCanvas{pointer-events:none}
 .dikte-dot{display:inline-block;border-radius:50%;background:var(--ink);vertical-align:middle;margin-right:7px}
 .tool-btn .dikte-dot{pointer-events:none}
@@ -467,7 +467,7 @@ img{-webkit-user-drag:none;user-drag:none}
 
 /* overlay + modal */
 .overlay{
-  position:fixed;inset:0;background:rgba(45,58,95,.45);z-index:50;
+  position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(45,58,95,.45);z-index:50;
   display:grid;place-items:center;padding:20px;
   padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
@@ -482,7 +482,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .celebrate-card p{margin:0;font-size:21px;font-weight:700;color:#51608c}
 .modal-card{
   background:#fff;border-radius:30px;padding:24px 24px 26px;max-width:520px;width:100%;
-  max-height:86dvh;overflow:auto;box-shadow:0 24px 50px rgba(0,0,0,.3);
+  max-height:86vh;max-height:86dvh;overflow:auto;box-shadow:0 24px 50px rgba(0,0,0,.3);
 }
 .modal-card h2{margin:0 0 8px;font-size:30px}
 .modal-card p,.modal-card li{font-size:16px;font-weight:600;color:#43527a;line-height:1.5}
@@ -528,7 +528,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .piano{position:relative;display:flex;justify-content:center;padding:0 2px}
 .piano::before{content:"";position:absolute;left:0;right:0;top:-7px;height:7px;border-radius:4px;
   background:linear-gradient(#c0392b,#8e2418);box-shadow:0 2px 4px rgba(0,0,0,.4);z-index:1}
-.piano-key{flex:1;min-width:0;height:min(42dvh,340px);position:relative;
+.piano-key{flex:1;min-width:0;height:min(42vh,340px);height:min(42dvh,340px);position:relative;
   background:linear-gradient(180deg,#fdfaf2 0%,#f7efdb 78%,#e9dcbc 100%);
   border:1px solid #cbbd9c;border-top:none;border-radius:0 0 8px 8px;padding:0 0 10px;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;
@@ -547,7 +547,7 @@ img{-webkit-user-drag:none;user-drag:none}
 @keyframes keyGlow{from{filter:brightness(1)}to{filter:brightness(1.22)}}
 @keyframes arrowBob{from{margin-top:0}to{margin-top:10px}}
 .piano-key.good{background:linear-gradient(180deg,#e4fbe9,#8fe6ab)}
-.piano-black{position:absolute;top:0;width:3.9%;height:min(26dvh,205px);z-index:3;padding:0;
+.piano-black{position:absolute;top:0;width:3.9%;height:min(26vh,205px);height:min(26dvh,205px);z-index:3;padding:0;
   background:linear-gradient(180deg,#55555f 0%,#23232c 55%,#0c0c12 100%);
   border:1px solid #000;border-top:none;border-radius:0 0 7px 7px;
   box-shadow:0 9px 12px rgba(0,0,0,.5),inset 0 -8px 10px rgba(255,255,255,.14),inset 2px 0 3px rgba(255,255,255,.25)}
@@ -562,11 +562,11 @@ img{-webkit-user-drag:none;user-drag:none}
 .piano-key.next::before{pointer-events:none}
 @media(max-width:699px){
   .piano-cabinet{margin-left:-10px;margin-right:-10px;padding:8px 6px 10px}
-  .piano-key{height:min(23dvh,215px);padding-bottom:12px}
+  .piano-key{height:min(23vh,215px);height:min(23dvh,215px);padding-bottom:12px}
   .piano-key .nm{font-size:16px}
   .piano-key .ltr{font-size:12px}
   .piano-key .dot{width:18px;height:18px}
-  .piano-black{height:min(14.5dvh,135px)}
+  .piano-black{height:min(14.5vh,135px);height:min(14.5dvh,135px)}
   .piano-key.next::before{top:-40px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -609,10 +609,10 @@ img{-webkit-user-drag:none;user-drag:none}
 .princess-wrap>*{min-width:0;width:100%}
 .princess-stage{background:radial-gradient(circle at 50% 26%,rgba(255,255,255,.95),rgba(255,255,255,0) 62%),linear-gradient(#cdeeff,#ffeaf4 78%);border:5px solid #fff;border-radius:32px;box-shadow:0 12px 24px rgba(45,58,95,.14),inset 0 0 0 3px rgba(255,255,255,.55);padding:10px 10px 14px;text-align:center}
 .princess-name{text-align:center;font-size:clamp(25px,6.4vw,34px);font-weight:800;line-height:1.15;margin:0 0 8px;color:#2d3a5f;text-shadow:0 2px 0 rgba(255,255,255,.85)}
-.princess-figure{position:relative;width:min(64vw,330px,32dvh);aspect-ratio:1/2;margin:0 auto;border:6px solid #fff;border-radius:26px;overflow:hidden;box-shadow:0 14px 28px rgba(45,58,95,.28);background:#cdeeff;cursor:pointer;animation:princessPop .35s cubic-bezier(.2,1.6,.4,1)}
+.princess-figure{position:relative;width:min(64vw,330px,32vh);width:min(64vw,330px,32dvh);aspect-ratio:1/2;margin:0 auto;border:6px solid #fff;border-radius:26px;overflow:hidden;box-shadow:0 14px 28px rgba(45,58,95,.28);background:#cdeeff;cursor:pointer;animation:princessPop .35s cubic-bezier(.2,1.6,.4,1)}
 @keyframes princessPop{0%{transform:scale(.965)}100%{transform:scale(1)}}
 .princess-figure img.base{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.princess-figure img.layer,.princess-figure .tint-grad,.princess-figure svg.princess-items{position:absolute;inset:0;width:100%;height:100%}
+.princess-figure img.layer,.princess-figure .tint-grad,.princess-figure svg.princess-items{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
 .princess-figure img.layer{object-fit:cover;object-position:50% 50%}
 .princess-figure svg.princess-items{pointer-events:none;display:block}
 .princess-stage.zee{background:radial-gradient(circle at 50% 24%,rgba(255,255,255,.85),rgba(255,255,255,0) 58%),linear-gradient(#a5ecff,#1b9fd8 70%,#0b6fb8)}
@@ -668,7 +668,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .count-item.tiny{height:clamp(60px,14.5vw,82px)}
 .num-choice{flex:0 0 auto;height:clamp(88px,22vw,124px)}
 .fruit-btn{flex:0 0 auto;height:clamp(84px,21vw,112px)}
-.princess-figure{flex:0 0 auto;height:min(128vw,660px,64dvh)}
+.princess-figure{flex:0 0 auto;height:min(128vw,660px,64vh);height:min(128vw,660px,64dvh)}
 
 /* ---------- tablet / iPad (portret én landschap) ----------
    Alles flink groter voor peutervingers: brede spelkaarten met
@@ -724,7 +724,7 @@ img{-webkit-user-drag:none;user-drag:none}
   .shadow-target{font-size:190px}
 
   /* ballonnen */
-  .balloon-sky{height:68vh;height:68dvh;min-height:520px}
+  .balloon-sky{height:68vh;height:68vh;height:68dvh;min-height:520px}
   .balloon{width:124px;height:152px}
   .balloon .body{width:124px;height:146px;font-size:54px}
   .balloon .string{height:76px}
@@ -776,7 +776,7 @@ img{-webkit-user-drag:none;user-drag:none}
   /* verstoppertje + versleep dieren */
   .door-grid{max-width:860px;gap:24px}
   .door{font-size:132px}
-  .meadow{height:68vh;height:68dvh;min-height:540px}
+  .meadow{height:68vh;height:68vh;height:68dvh;min-height:540px}
   .drag-animal{font-size:132px;padding:10px}
   .meadow .sun{font-size:88px}
   .meadow .cloud{font-size:76px}
@@ -860,9 +860,50 @@ img{-webkit-user-drag:none;user-drag:none}
   .mascots{font-size:56px}
   .princess-wrap{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);align-items:start}
   .princess-stage{position:sticky;top:12px}
-  .princess-figure{width:min(420px,42vh,38vw);width:min(420px,42dvh,38vw);
+  .princess-figure{width:min(420px,42vh,38vw);width:min(420px,42vh,38vw);width:min(420px,42dvh,38vw);
     height:min(840px,84vh,76vw);height:min(840px,84dvh,76vw)}
   .piano-key{height:min(48vh,430px);height:min(48dvh,430px)}
+}
+
+/* ---------- oude-iPad-fix: geen aspect-ratio nodig ----------
+   Op de iPad van Lia (oudere Safari) bestaat aspect-ratio nog niet.
+   Alles wat alleen daarmee hoog werd, klapte plat: de kleurplaat
+   was 8px hoog (kleuren kon helemaal niet), memorykaartjes waren
+   stroken van 44px en puzzelvakken 34px. Daarom krijgt elk van die
+   vlakken nu een echte hoogte: vaste maat of de padding-truc
+   (padding-top in % van de eigen breedte), die overal werkt. */
+.mem-card{position:relative}
+.mem-card::before{content:"";display:block;padding-top:116.3%}
+.mem-inner{position:absolute;top:0;right:0;bottom:0;left:0;width:auto;height:auto}
+.door{height:clamp(150px,36vw,220px)}
+.drum-pad{height:clamp(140px,42vw,210px)}
+.puzzle-preview{height:75px;flex:0 0 auto}
+.puzzle-choice .thumb::before{content:"";display:block;padding-top:75%}
+.paint-wrap::before{content:"";display:block;padding-top:80%}
+/* kleurenpalet blijft plakken tijdens het scrollen, zodat Lia bij
+   de kleurplaat en het tekenen altijd een kleur kan kiezen */
+#paintPalette,#drawPalette{
+  position:sticky;top:6px;z-index:15;padding:7px 10px;border-radius:999px;
+  background:rgba(255,255,255,.94);box-shadow:0 8px 20px rgba(45,58,95,.16);
+}
+@media(min-width:700px){
+  .door{height:min(320px,38vh)}
+  .drum-pad{height:min(222px,28vh)}
+  .puzzle-preview{height:114px}
+}
+/* iPad landschap: kleurplaat compact bovenaan (plaatjes in één rij)
+   en de plaat zelf past in de schermhoogte, zodat vullen en
+   schilderen zonder eindeloos scrollen kan. */
+@media(min-width:700px) and (orientation:landscape){
+  .plate-picker{grid-template-columns:repeat(10,1fr);max-width:1120px;gap:10px}
+  .plate-choice{min-height:88px}
+  .plate-choice svg,.plate-choice .blank-thumb{height:46px}
+  .plate-choice .lbl{font-size:15px}
+  .paint-wrap{width:min(800px,100%)}
+  .swatch{width:58px;height:58px}
+  .swatch.small{width:54px;height:54px}
+  .tool-btn{min-height:56px}
+  #drawCanvas{height:min(52vh,620px);height:min(52dvh,620px)}
 }
 </style>
 </head>
@@ -1389,6 +1430,19 @@ function progressHTML(total,done){
   for(var i=0;i<total;i++) h+='<i class="'+(i<done?"done":"")+'"></i>';
   return h+"</div>";
 }
+/* Op tablet-landschap staat de plaat/het bord onder de knoppen;
+   scroll hem bij het openen meteen in beeld zodat Lia niet eerst
+   hoeft te zoeken waar ze kan kleuren of puzzelen. */
+function scrollIntoPlay(el){
+  if(!el) return;
+  later(function(){
+    var r=el.getBoundingClientRect();
+    if(r.top>window.innerHeight*0.5){
+      try{ el.scrollIntoView({behavior:"smooth",block:"center"}); }
+      catch(e){ el.scrollIntoView(); }
+    }
+  },650);
+}
 stage.addEventListener("click",function(ev){
   var b=ev.target.closest(".speak-btn");
   if(b){ ctx(); speak(b.getAttribute("data-voice")); }
@@ -1820,6 +1874,7 @@ function gameTekenen(){
     dikteHTML()+
     '<canvas id="drawCanvas" width="1000" height="640"></canvas>';
   speak("tekenen-prompt");
+  scrollIntoPlay($("#drawCanvas"));
   var canvas=$("#drawCanvas"), g=canvas.getContext("2d");
   g.fillStyle="#ffffff"; g.fillRect(0,0,canvas.width,canvas.height);
   g.lineCap="round"; g.lineJoin="round";
@@ -2493,6 +2548,7 @@ function gameKleurplaat(plateId){
       '<canvas id="paintCanvas" width="1000" height="800"></canvas>'+
     "</div>";
   speak(blank ? "plaat-wit" : "kleurplaat-prompt");
+  scrollIntoPlay($("#paintWrap"));
   var color=PAINT_COLORS[0].c, tool=blank ? "penseel" : "vullen", dikte=22;
   var canvas=$("#paintCanvas"), g=canvas.getContext("2d");
   g.lineCap="round"; g.lineJoin="round";
@@ -2954,17 +3010,18 @@ function gamePuzzel(pieces, sceneId, announce){
     '<div class="puzzle-layout">'+
       '<div class="puzzle-board" id="puzzleBoard" style="grid-template-columns:repeat('+cols+',1fr)">'+
         Array.from({length:pieces},function(_,i){
-          return '<button class="puzzle-slot" data-slot="'+i+'" style="aspect-ratio:'+pieceAspect+'" aria-label="puzzelplekje '+(i+1)+'"><span class="ghost" style="'+bgStyle(i)+'"></span></button>';
+          return '<button class="puzzle-slot" data-slot="'+i+'" style="padding-top:'+(100/pieceAspect).toFixed(2)+'%" aria-label="puzzelplekje '+(i+1)+'"><span class="ghost" style="'+bgStyle(i)+'"></span></button>';
         }).join("")+
       "</div>"+
       '<div class="puzzle-tray" id="puzzleTray" style="grid-template-columns:repeat('+cols+',1fr)">'+
         order.map(function(i){
-          return '<button class="puzzle-piece" data-piece="'+i+'" style="aspect-ratio:'+pieceAspect+";"+bgStyle(i)+'" aria-label="puzzelstukje"></button>';
+          return '<button class="puzzle-piece" data-piece="'+i+'" style="padding-top:'+(100/pieceAspect).toFixed(2)+'%;'+bgStyle(i)+'" aria-label="puzzelstukje"></button>';
         }).join("")+
       "</div>"+
     "</div>"+
     '<p class="tray-label" style="margin-top:14px">Sleep een stukje naar zijn plekje, of tik eerst op het stukje en dan op het plekje</p>';
   speak(announce ? ["puzzel-"+pieces,"puzzel-prompt"] : "puzzel-prompt");
+  scrollIntoPlay($("#puzzleBoard"));
   $$("[data-puzzle-n]",stage).forEach(function(b){
     b.onclick=function(){ ctx(); sfx("tap"); gamePuzzel(+b.getAttribute("data-puzzle-n"), sceneId, true); };
   });
