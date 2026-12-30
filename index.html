@@ -994,7 +994,7 @@ img{-webkit-user-drag:none;user-drag:none}
       <li><b>Sterrenwinkeltje:</b> gewonnen sterretjes blijven bewaard op dit toestel, ook na het sluiten. Er zijn nieuwe fantastische items (gemarkeerd met &ldquo;Nieuw!&rdquo;): een zeemeerminstaart met parels, een sterrenhemeljurk, een vlinderjurk, een ijskroon met kristallen, een kristallen hartketting, magische schoentjes, vlindervleugels, een sterrensluier, een regenboogcape en een eenhoornknuffel — allemaal meteen te gebruiken bij de prinsessen — plus draken- en zeemeerminstickers en gouden en zilveren tekenkleur. Aankopen blijven ook bewaard.</li>
       <li>Met de blauwe luidsprekerknop in elk spel hoort Lia de opdracht opnieuw.</li>
       <li>Bij <b>Tekenen</b> en <b>Kleurplaat</b> kun je haar werkje bewaren als afbeelding.</li>
-      <li>Sterren, aankopen en de outfits van de prinsessen worden alleen in de browser op dit toestel bewaard; op een ander toestel begint ze opnieuw.</li>
+      <li>Sterren, aankopen en de outfits van de prinsessen worden alleen op dit toestel bewaard, maar wel <b>drievoudig</b> (in de browseropslag, in een kleine database en in een cookie). Bij het openen herstelt de speelplek zichzelf uit de nieuwste kopie, dus ook als Safari één bewaarplek wist, blijven sterretjes en gekochte spulletjes staan. Op een ander toestel begint ze wel opnieuw. Belangrijk op iPad/iPhone: een Safari-tabblad en het beginscherm-icoontje hebben elk hun eigen bewaarplek — open de speelplek dus altijd op dezelfde manier, liefst via het icoontje, en wis geen websitegegevens van de speelplek.</li>
       <li><b>Geluidscredits:</b> dierengeluiden, piano en drums zijn echte opnames van Freesound en Wikimedia Commons (vooral CC0/publiek domein; o.a. giraffe-gezoem CC BY-SA, panda-opname uit Chengdu CC BY, schildpad iNaturalist CC BY, aap CC BY). Ze zijn ingekort en op gelijke sterkte gezet.</li>
     </ul>
     <h2 style="font-size:24px;margin-top:18px">Spelen zonder Muse: de eigen link</h2>
@@ -1006,7 +1006,7 @@ img{-webkit-user-drag:none;user-drag:none}
       <li><b>iPad/iPhone:</b> open de link in Safari, tik op de deelknop en kies &ldquo;Zet op beginscherm&rdquo;.</li>
       <li><b>Android-tablet:</b> open de link in Chrome, tik op het menu (⋮) en kies &ldquo;Toevoegen aan startscherm&rdquo; of &ldquo;App installeren&rdquo;.</li>
       <li><b>Lia blijft in de speelplek:</b> open hem via dat beginscherm-icoontje en zet daarna Begeleide toegang aan (drie keer op de zijknop). Dan blijft het toestel in de speelplek tot jij Begeleide toegang weer uitzet met je code. In de spelletjes zelf staan geen links naar buiten, de terugpijl brengt haar alleen terug naar het spelmenu, en deze oudertips zitten achter een rekensommetje.</li>
-      <li>Sterren en outfits worden per toestel en per link bewaard: op de GitHub-link begint ze met een schone lei, daarna blijft alles daar bewaard.</li>
+      <li>Sterren en outfits worden per toestel en per link bewaard: op de GitHub-link begint ze met een schone lei, daarna blijft alles daar bewaard — drievoudig, met automatisch herstel als Safari een kopie wist. Open hem wel altijd op dezelfde manier (via het beginscherm-icoontje óf via Safari), want die twee bewaren apart van elkaar.</li>
       <li>Zet het geluid aan: de stem noemt kleuren, dieren en getallen bij naam.</li>
     </ul>
     <div class="toggle-row">
@@ -1258,9 +1258,17 @@ function speak(ids, onDone){
 }
 
 /* ================= bewaren: sterren + aankopen + outfits ================= */
-/* Sterren, aankopen en de gekozen kleren van elke prinses blijven
-   bewaard in de browser op dit toestel (localStorage), zodat Lia bij
-   het opnieuw openen precies dezelfde outfits terugziet. */
+/* Sterren, aankopen en de gekozen kleren van elke prinses worden
+   drievoudig bewaard op dit toestel: in localStorage, in IndexedDB
+   én in een langlevende cookie. Op de iPad kan Safari één van die
+   bewaarplekken wissen of apart houden (Safari-tab tegenover het
+   beginscherm-icoontje); met drie kopieën overleeft Lia's voortgang
+   dat. Elke save heeft een updatedAt-tijdstempel. Bij het openen
+   wint de nieuwste kopie; bij gelijke tijd de rijkste (meeste
+   sterretjes + items). Daarna wordt de winnende save meteen weer
+   naar alle drie de plekken geschreven, zodat een gewiste kopie
+   zichzelf herstelt. Een oude save die alleen in localStorage
+   stond (zonder tijdstempel) wordt zo vanzelf overgenomen. */
 var SAVE_KEY="lia-speelplek-v1";
 var OUTFIT_KEYS=["jurk","kroon","haar","juweel","schoenen","extra"];
 var DEFAULT_OUTFITS={
@@ -1278,45 +1286,244 @@ function freshOutfits(){
   });
   return out;
 }
-var save={stars:0,owned:[],currentPrincess:"koraal",princesses:freshOutfits()};
-try{
-  var rawSave=localStorage.getItem(SAVE_KEY);
-  if(rawSave){
-    var parsed=JSON.parse(rawSave);
-    if(parsed && typeof parsed==="object"){
-      if(typeof parsed.stars==="number" && parsed.stars>=0) save.stars=Math.floor(parsed.stars);
-      if(Array.isArray(parsed.owned)) save.owned=parsed.owned.filter(function(x){return typeof x==="string";});
-      if(parsed.princesses && typeof parsed.princesses==="object"){
-        Object.keys(DEFAULT_OUTFITS).forEach(function(id){
-          var outfit=parsed.princesses[id];
-          if(outfit && typeof outfit==="object"){
-            OUTFIT_KEYS.forEach(function(k){
-              if(typeof outfit[k]==="string") save.princesses[id][k]=outfit[k];
-            });
-          }
-        });
-        if(typeof parsed.currentPrincess==="string" && DEFAULT_OUTFITS[parsed.currentPrincess]){
-          save.currentPrincess=parsed.currentPrincess;
-        }
-      } else if(parsed.princess && typeof parsed.princess==="object"){
-        /* oude versie met één prinses: haar outfit gaat mee naar Roos */
+function freshSave(){
+  return {stars:0,owned:[],currentPrincess:"koraal",princesses:freshOutfits(),updatedAt:0};
+}
+/* Maak van een ingelezen kopie (uit eender welke bewaarplek) een
+   complete, veilige save; onbruikbaar = null. */
+function normalizeSave(parsed){
+  if(!parsed || typeof parsed!=="object") return null;
+  var out=freshSave();
+  if(typeof parsed.stars==="number" && parsed.stars>=0 && isFinite(parsed.stars)){
+    out.stars=Math.floor(parsed.stars);
+  }
+  if(Array.isArray(parsed.owned)){
+    parsed.owned.forEach(function(x){
+      if(typeof x==="string" && out.owned.indexOf(x)<0) out.owned.push(x);
+    });
+  }
+  if(typeof parsed.updatedAt==="number" && parsed.updatedAt>0 && isFinite(parsed.updatedAt)){
+    out.updatedAt=parsed.updatedAt;
+  }
+  if(parsed.princesses && typeof parsed.princesses==="object"){
+    Object.keys(DEFAULT_OUTFITS).forEach(function(id){
+      var outfit=parsed.princesses[id];
+      if(outfit && typeof outfit==="object"){
         OUTFIT_KEYS.forEach(function(k){
-          if(typeof parsed.princess[k]==="string") save.princesses.roos[k]=parsed.princess[k];
+          if(typeof outfit[k]==="string") out.princesses[id][k]=outfit[k];
         });
-        save.currentPrincess="roos";
+      }
+    });
+    if(typeof parsed.currentPrincess==="string" && DEFAULT_OUTFITS[parsed.currentPrincess]){
+      out.currentPrincess=parsed.currentPrincess;
+    }
+  } else if(parsed.princess && typeof parsed.princess==="object"){
+    /* oude versie met één prinses: haar outfit gaat mee naar Roos */
+    OUTFIT_KEYS.forEach(function(k){
+      if(typeof parsed.princess[k]==="string") out.princesses.roos[k]=parsed.princess[k];
+    });
+    out.currentPrincess="roos";
+  }
+  out.princess=out.princesses[out.currentPrincess];
+  return out;
+}
+function saveRichness(s){ return s ? s.stars + s.owned.length : -1; }
+/* Is kopie a beter dan kopie b? Nieuwste wint; bij gelijke tijd
+   de rijkste (meeste sterretjes + items). */
+function isBetterSave(a,b){
+  if(!a) return false;
+  if(!b) return true;
+  if(a.updatedAt!==b.updatedAt) return a.updatedAt>b.updatedAt;
+  if(saveRichness(a)!==saveRichness(b)) return saveRichness(a)>saveRichness(b);
+  if(a.owned.length!==b.owned.length) return a.owned.length>b.owned.length;
+  return a.stars>b.stars;
+}
+function adoptSave(candidate){
+  save.stars=candidate.stars;
+  save.owned=candidate.owned.slice();
+  save.currentPrincess=candidate.currentPrincess;
+  save.princesses=candidate.princesses;
+  save.updatedAt=candidate.updatedAt;
+  save.princess=save.princesses[save.currentPrincess];
+}
+
+/* --- cookie-kopie: pad relatief aan de site, zodat hij ook onder
+       /Lia-speelplek/ op GitHub Pages geldt --- */
+function saveCookiePath(){
+  try{
+    var path=window.location.pathname||"/";
+    var slash=path.lastIndexOf("/");
+    path = slash>=0 ? path.slice(0,slash+1) : "/";
+    return path||"/";
+  }catch(e){ return "/"; }
+}
+function readCookieSave(){
+  try{
+    var parts=(document.cookie||"").split(";");
+    for(var i=0;i<parts.length;i++){
+      var part=parts[i].replace(/^\s+/,"");
+      if(part.indexOf(SAVE_KEY+"=")===0){
+        return normalizeSave(JSON.parse(decodeURIComponent(part.slice(SAVE_KEY.length+1))));
       }
     }
+  }catch(e){}
+  return null;
+}
+function writeCookieSave(json){
+  try{
+    var expires=new Date(Date.now()+10*365*24*60*60*1000).toUTCString();
+    var cookie=SAVE_KEY+"="+encodeURIComponent(json)+
+      "; expires="+expires+"; max-age=315360000"+
+      "; path="+saveCookiePath()+"; SameSite=Lax";
+    if(window.location.protocol==="https:") cookie+="; Secure";
+    document.cookie=cookie;
+  }catch(e){}
+}
+
+/* --- IndexedDB-kopie --- */
+var idbFactory=null;
+try{ idbFactory=window.indexedDB||window.webkitIndexedDB||null; }catch(e){}
+var idbLoadDone=!idbFactory;
+var saveChangedSinceLoad=false;
+function idbOpen(onOk){
+  if(!idbFactory) return;
+  try{
+    var req=idbFactory.open("lia-speelplek",1);
+    req.onupgradeneeded=function(){
+      try{ req.result.createObjectStore("save"); }catch(e){}
+    };
+    req.onsuccess=function(){ onOk(req.result); };
+    req.onerror=function(){};
+    req.onblocked=function(){};
+  }catch(e){}
+}
+function writeIdbSave(json){
+  idbOpen(function(db){
+    try{
+      var tx=db.transaction("save","readwrite");
+      tx.objectStore("save").put(json,SAVE_KEY);
+      tx.oncomplete=function(){ try{ db.close(); }catch(e){} };
+      tx.onerror=function(){ try{ db.close(); }catch(e){} };
+    }catch(e){ try{ db.close(); }catch(e2){} }
+  });
+}
+function readIdbSave(done){
+  if(!idbFactory){ done(null); return; }
+  var finished=false;
+  function finish(v){ if(!finished){ finished=true; done(v); } }
+  /* Als IndexedDB op oude Safari blijft hangen, niet eeuwig wachten:
+     localStorage + cookie zijn dan al ingelezen. */
+  setTimeout(function(){ finish(null); },8000);
+  idbOpen(function(db){
+    try{
+      var tx=db.transaction("save","readonly");
+      var req=tx.objectStore("save").get(SAVE_KEY);
+      req.onsuccess=function(){
+        var candidate=null;
+        try{
+          if(typeof req.result==="string") candidate=normalizeSave(JSON.parse(req.result));
+        }catch(e){}
+        try{ db.close(); }catch(e){}
+        finish(candidate);
+      };
+      req.onerror=function(){ try{ db.close(); }catch(e){} finish(null); };
+    }catch(e){ try{ db.close(); }catch(e2){} finish(null); }
+  });
+}
+
+/* Schrijf de huidige save naar alle bewaarplekken. IndexedDB pas
+   nadat de kopie daaruit is ingelezen en vergeleken, zodat een
+   rijkere kopie daar nooit ongezien wordt overschreven; na het
+   inlezen wordt de winnende save alsnog overal heen geschreven. */
+function writeAllStores(){
+  save.princess=save.princesses[save.currentPrincess];
+  var json;
+  try{ json=JSON.stringify(save); }catch(e){ return; }
+  try{ localStorage.setItem(SAVE_KEY,json); }catch(e){}
+  writeCookieSave(json);
+  if(idbLoadDone) writeIdbSave(json);
+}
+/* Echte verandering (ster, aankoop, outfit): nieuw tijdstempel. */
+function persist(){
+  save.updatedAt=Date.now();
+  saveChangedSinceLoad=true;
+  writeAllStores();
+}
+/* Sluiten/verbergen: zelfde save opnieuw wegschrijven zónder nieuw
+   tijdstempel, zodat een lege of oude kopie nooit als "nieuwste"
+   een rijkere back-up overschrijft. Staat er intussen een betere
+   kopie in localStorage of de cookie (bv. verder gespeeld in een
+   ander tabblad), dan blijft die staan en schrijven we niets. */
+function persistBackup(){
+  var localNow=null;
+  try{
+    var rawNow=localStorage.getItem(SAVE_KEY);
+    if(rawNow) localNow=normalizeSave(JSON.parse(rawNow));
+  }catch(e){}
+  if(isBetterSave(localNow,save) || isBetterSave(readCookieSave(),save)) return;
+  writeAllStores();
+}
+
+/* --- inlezen bij het openen: eerst de twee snelle kopieën --- */
+var save=freshSave();
+var localCandidate=null;
+try{
+  var rawSave=localStorage.getItem(SAVE_KEY);
+  if(rawSave) localCandidate=normalizeSave(JSON.parse(rawSave));
+}catch(e){}
+var cookieCandidate=readCookieSave();
+var syncBest=isBetterSave(cookieCandidate,localCandidate) ? cookieCandidate : localCandidate;
+if(syncBest) adoptSave(syncBest);
+save.princess=save.princesses[save.currentPrincess];
+
+/* Vraag de browser om de opslag niet zomaar op te ruimen. */
+try{
+  if(navigator.storage && navigator.storage.persist){
+    var persistPromise=navigator.storage.persist();
+    if(persistPromise && persistPromise.catch) persistPromise.catch(function(){});
   }
 }catch(e){}
-function persist(){
-  /* princess = outfit van de huidige prinses, voor oudere versies */
-  save.princess=save.princesses[save.currentPrincess];
-  try{ localStorage.setItem(SAVE_KEY,JSON.stringify(save)); }catch(e){}
-}
+
+/* Daarna de IndexedDB-kopie: wint die, dan wordt hij overgenomen
+   en meteen in beeld gezet. Hoe dan ook gaat de winnende save
+   daarna naar alle drie de plekken (herstel + overname van een
+   oude save die alleen in localStorage stond). */
+readIdbSave(function(idbCandidate){
+  idbLoadDone=true;
+  var idbRicher=idbCandidate && saveRichness(idbCandidate)>saveRichness(save);
+  if(idbCandidate && (isBetterSave(idbCandidate,save) || (saveChangedSinceLoad && idbRicher))){
+    if(saveChangedSinceLoad && idbRicher){
+      /* Lia speelde al verder vóór IndexedDB klaar was met laden:
+         niets weggooien — aankopen samenvoegen, meeste sterretjes
+         houden, outfits van de andere prinsessen herstellen en
+         haar huidige keuze laten staan. */
+      idbCandidate.owned.forEach(function(id){
+        if(save.owned.indexOf(id)<0) save.owned.push(id);
+      });
+      if(idbCandidate.stars>save.stars) save.stars=idbCandidate.stars;
+      Object.keys(DEFAULT_OUTFITS).forEach(function(id){
+        if(id!==save.currentPrincess) save.princesses[id]=idbCandidate.princesses[id];
+      });
+      save.updatedAt=Date.now();
+      save.princess=save.princesses[save.currentPrincess];
+    }else{
+      adoptSave(idbCandidate);
+    }
+    stars=save.stars;
+    try{ syncStars(); }catch(e){}
+    try{
+      if(currentGame && (currentGame.id==="winkel" || currentGame.id==="prinses")){
+        currentGame.init();
+      }
+    }catch(e){}
+  }
+  writeAllStores();
+});
+
 /* extra zekerheid: bewaar ook als het spel of de browser sluit */
-window.addEventListener("pagehide",persist);
+window.addEventListener("pagehide",persistBackup);
 document.addEventListener("visibilitychange",function(){
-  if(document.visibilityState==="hidden") persist();
+  if(document.visibilityState==="hidden") persistBackup();
 });
 function owns(id){ return save.owned.indexOf(id)>=0; }
 
