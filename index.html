@@ -654,6 +654,74 @@ img{-webkit-user-drag:none;user-drag:none}
   .princess-cat .nm{font-size:15.5px}
 }
 
+/* blokken stapelen (Block Blast zonder tijdsdruk): groot 8x8-bord,
+   daaronder (of ernaast in landschap) drie grote blokvormen om te
+   slepen of aan te tikken. Vakjes krijgen hun hoogte via de
+   padding-truc, dus ook zonder aspect-ratio blijft het bord vierkant. */
+.blok-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.blok-board{
+  display:grid;grid-template-columns:repeat(8,1fr);gap:5px;
+  width:100%;max-width:560px;padding:10px;border-radius:28px;
+  background:linear-gradient(#eaf6ff,#cfeaff);border:5px solid #fff;
+  box-shadow:0 12px 26px rgba(45,58,95,.16),inset 0 -10px 20px rgba(53,167,255,.18);
+}
+.blok-cell{
+  position:relative;border:0;padding:0;border-radius:20%;background:#fff;
+  box-shadow:inset 0 0 0 3px #dbe7f7;touch-action:none;min-height:32px;min-width:0;
+}
+.blok-cell::before{content:"";display:block;padding-top:100%}
+.blok-cell .fill{
+  position:absolute;top:0;right:0;bottom:0;left:0;border-radius:20%;
+  box-shadow:inset 0 -7px 10px rgba(0,0,0,.18),inset 0 7px 10px rgba(255,255,255,.45);
+}
+.blok-cell .fill::after{
+  content:"";position:absolute;left:14%;top:8%;width:42%;height:26%;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.85),transparent 70%);
+  transform:rotate(-18deg);
+}
+.blok-cell.ghost .fill{opacity:.5;box-shadow:inset 0 0 0 4px rgba(255,255,255,.9)}
+.blok-cell.just-placed .fill{animation:bounceIn .45s cubic-bezier(.2,1.6,.4,1)}
+.blok-cell.clearing .fill{animation:blokClear .5s ease forwards}
+@keyframes blokClear{35%{transform:scale(1.22) rotate(-5deg)}100%{transform:scale(0) rotate(14deg);opacity:0}}
+.blok-tray-wrap{width:100%;max-width:640px}
+.blok-tray{display:flex;gap:12px;justify-content:center;align-items:stretch}
+.blok-slot{
+  flex:1;min-width:0;min-height:112px;border-radius:26px;padding:8px 2px;
+  background:rgba(255,255,255,.78);border:4px dashed #c9d8ef;
+  display:grid;place-items:center;
+}
+.blok-piece{
+  background:none;border:0;padding:10px;border-radius:22px;
+  touch-action:none;position:relative;z-index:3;min-height:64px;min-width:64px;
+}
+.blok-piece.selected{outline:5px solid var(--yellow);background:rgba(255,201,60,.24)}
+.blok-piece-grid{display:grid;gap:4px;pointer-events:none;justify-content:center}
+.blok-mini{
+  width:24px;height:24px;border-radius:24%;
+  box-shadow:inset 0 -5px 8px rgba(0,0,0,.18),inset 0 5px 8px rgba(255,255,255,.45),0 4px 6px rgba(45,58,95,.2);
+}
+.blok-mini.empty{background:transparent!important;box-shadow:none}
+.blok-msg{
+  text-align:center;font-size:clamp(22px,5vw,30px);font-weight:800;color:var(--pink);
+  min-height:1.25em;margin:10px 0 0;
+}
+@media(min-width:700px){
+  .blok-board{max-width:600px;gap:6px;padding:12px;border-radius:34px}
+  .blok-tray-wrap{max-width:700px}
+  .blok-slot{min-height:150px}
+  .blok-mini{width:42px;height:42px}
+  .blok-piece{padding:14px}
+}
+/* iPad landschap: bord links, blokken ernaast in een kolom, zodat
+   alles tegelijk in beeld staat zonder scrollen. */
+@media(min-width:700px) and (orientation:landscape){
+  .blok-wrap{flex-direction:row;justify-content:center;align-items:center;gap:26px}
+  .blok-board{width:520px;width:min(600px,60vh);width:min(600px,60dvh);flex:0 0 auto}
+  .blok-tray-wrap{width:250px;flex:0 0 auto}
+  .blok-tray{flex-direction:column;gap:14px}
+  .blok-slot{min-height:132px}
+}
+
 /* ---------- platdruk-fix (alle schermen) ----------
    Op sommige iPads (oudere Safari) krimpen flex-items met alleen
    aspect-ratio in de hoogte, waardoor de ronde menutegels als
@@ -984,7 +1052,7 @@ img{-webkit-user-drag:none;user-drag:none}
 <div class="overlay hidden" id="parentOverlay" role="dialog" aria-modal="true" aria-labelledby="parentTitle">
   <div class="modal-card">
     <h2 id="parentTitle">Voor papa &amp; mama</h2>
-    <p>Er zijn nu <b>17 spelletjes</b> met grote tikvlakken, korte rondes en geen straf bij een verkeerde tik — alleen aanmoediging. De stem is helemaal opnieuw ingesproken op natuurlijke snelheid, zodat de klinkers niet meer uitgerekt klinken (geen &ldquo;twieeej&rdquo; meer). Bij het tellen zegt de stem alleen het cijfer — gewoon &ldquo;een, twee, drie&rdquo;, zonder iets erachter. De cijfers 13 tot en met 20 zijn opnieuw ingesproken en strak geknipt, omdat de oude clips daar een stuk van het vorige of volgende cijfer lieten horen. Tik je snel achter elkaar, dan stopt de vorige stem meteen zodra de nieuwe begint. Luister zelf even mee naar dertien, achttien en twintig en zeg het als er nog iets raar klinkt.</p>
+    <p>Er zijn nu <b>18 spelletjes</b> met grote tikvlakken, korte rondes en geen straf bij een verkeerde tik — alleen aanmoediging. De stem is helemaal opnieuw ingesproken op natuurlijke snelheid, zodat de klinkers niet meer uitgerekt klinken (geen &ldquo;twieeej&rdquo; meer). Bij het tellen zegt de stem alleen het cijfer — gewoon &ldquo;een, twee, drie&rdquo;, zonder iets erachter. De cijfers 13 tot en met 20 zijn opnieuw ingesproken en strak geknipt, omdat de oude clips daar een stuk van het vorige of volgende cijfer lieten horen. Tik je snel achter elkaar, dan stopt de vorige stem meteen zodra de nieuwe begint. Luister zelf even mee naar dertien, achttien en twintig en zeg het als er nog iets raar klinkt.</p>
     <ul>
       <li><b>Moeilijker maken kan overal:</b> puzzel van 4, 8, 16 of 32 stukjes, met keuze uit <b>9 plaatjes</b> (huisje, zee, ruimte, boerderij, jungle, trein, sneeuw, strand en kasteel), een voorbeeld en een hulpplaatje dat je kunt uitzetten. Memory gaat van 3 tot 12 paar, tellen tot 5, 10 of 20 — ook als &ldquo;hoeveel zie je?&rdquo;-quiz met cijfers — en er zijn meer kleuren, vormen en schaduwen.</li>
       <li><b>Kleurplaat:</b> keuze uit <b>9 platen</b> (huisje, vis, raket, kat, vlinder, auto, boot, taart en beer) om te vullen met een tik of vrij te schilderen met penseel, glitter, stempels, hartjes en gum — én een <b>gewoon wit blad</b> waarop ze helemaal zelf een tekening kan maken. De dikte kies je onderaan; met &ldquo;Terug&rdquo; haal je de laatste penseelstreek weg.</li>
@@ -992,6 +1060,7 @@ img{-webkit-user-drag:none;user-drag:none}
       <li><b>Muziek:</b> de piano heeft twee octaven (15 witte en 10 zwarte toetsen) met echte pianoklank en notennamen (do, re, mi &hellip;) op de toetsen. In de leermodus <b>&ldquo;Liedje leren&rdquo;</b> speelt Lia stap voor stap <i>Vader Jacob</i>, <i>Altijd is Kortjakje ziek</i>, <i>Slaap kindje slaap</i>, <i>Olifantje in het bos</i>, <i>Hoofd, schouders, knie en teen</i>, <i>Lang zal ze leven</i>, <i>De wielen van de bus</i> en <i>Ik zag twee beren</i> na: de volgende toets licht op met een pijltje, eerst kan ze het liedje beluisteren, en aan het einde verdient ze een ster. Alle noten staan altijd tegelijk in beeld: op een iPhone of ander smal scherm in twee rijen (lage toetsen boven, hoge toetsen onder, midden-do met een sterretje in beide rijen), zodat elke toets breed genoeg blijft voor vingertjes; op tablet en desktop in één rij zoals een echte piano. Daarnaast blijven vrij spelen, xylofoon, belletjes en het volledige drumstel bestaan.</li>
       <li><b>Prinsessen aankleden:</b> vijf originele prinsessen, nu als schilderachtige, veel realistischere illustraties met natuurlijke gezichten, echt haar en stofrijke jurken — Koraal de zeemeermin met koperrood haar, Lianne met haar tot op de grond, Roos in een gele baljurk, Sterre de ijsprinses met vlecht en Nila de natuurprinses met lang donker haar. Elke prinses kan alle jurken dragen (de jurk verandert echt van kleur, met plooien en al), plus kroontjes, juwelen, schoentjes, haarversiering en magische extra's zoals vlindervleugels, een sterrensluier, een regenboogcape en een eenhoornknuffel. De gekozen kleren van elke prinses blijven bewaard op dit toestel: als Lia het spel sluit en later opnieuw opent, heeft elke prinses nog precies dezelfde outfit aan.</li>
       <li><b>Sterrenwinkeltje:</b> gewonnen sterretjes blijven bewaard op dit toestel, ook na het sluiten. Er zijn nieuwe fantastische items (gemarkeerd met &ldquo;Nieuw!&rdquo;): een zeemeerminstaart met parels, een sterrenhemeljurk, een vlinderjurk, een ijskroon met kristallen, een kristallen hartketting, magische schoentjes, vlindervleugels, een sterrensluier, een regenboogcape en een eenhoornknuffel — allemaal meteen te gebruiken bij de prinsessen — plus draken- en zeemeerminstickers en gouden en zilveren tekenkleur. Aankopen blijven ook bewaard.</li>
+      <li><b>Blokken stapelen:</b> een rustig blokkenspel zonder vallende blokken of tijdsdruk. Lia sleept een van de drie blokvormen naar het grote bord (of tikt eerst op het blok en dan op het bord); een volle rij of kolom verdwijnt met confetti en na twee verdwenen rijen verdient ze een ster. Verliezen kan niet: past geen enkel blok meer, dan ruimt het spel vriendelijk op met een feestje en staat er een vers bord klaar.</li>
       <li>Met de blauwe luidsprekerknop in elk spel hoort Lia de opdracht opnieuw.</li>
       <li>Bij <b>Tekenen</b> en <b>Kleurplaat</b> kun je haar werkje bewaren als afbeelding.</li>
       <li>Sterren, aankopen en de outfits van de prinsessen worden alleen op dit toestel bewaard, maar wel <b>drievoudig</b> (in de browseropslag, in een kleine database en in een cookie). Bij het openen herstelt de speelplek zichzelf uit de nieuwste kopie, dus ook als Safari één bewaarplek wist, blijven sterretjes en gekochte spulletjes staan. Op een ander toestel begint ze wel opnieuw. Belangrijk op iPad/iPhone: een Safari-tabblad en het beginscherm-icoontje hebben elk hun eigen bewaarplek — open de speelplek dus altijd op dezelfde manier, liefst via het icoontje, en wis geen websitegegevens van de speelplek.</li>
@@ -3868,6 +3937,355 @@ function gamePrinses(){
   speak("prinses-prompt");
 }
 
+/* ================= Blokken stapelen =================
+   Block Blast op peutermaat: geen vallende blokken en geen
+   tijdsdruk. Lia sleept een van de drie blokvormen naar het
+   8x8-bord (of tikt eerst op het blok en dan op het bord).
+   Een volle rij of kolom verdwijnt met confetti; na twee
+   verdwenen rijen verdient ze een ster, net als in de andere
+   spelletjes. Verliezen kan niet: past geen enkel blok meer,
+   dan ruimt het spel vriendelijk op met een feestje en staat
+   er meteen een vers bord klaar. De stem gebruikt alleen
+   bestaande fragmenten (kleurnamen, aanmoediging, lof). */
+var BLOK_SHAPES=[
+  {id:"een",cells:[[0,0]]},
+  {id:"domino-h",cells:[[0,0],[0,1]]},
+  {id:"domino-v",cells:[[0,0],[1,0]]},
+  {id:"lijn3-h",cells:[[0,0],[0,1],[0,2]]},
+  {id:"lijn3-v",cells:[[0,0],[1,0],[2,0]]},
+  {id:"hoek-a",cells:[[0,0],[1,0],[1,1]]},
+  {id:"hoek-b",cells:[[0,1],[1,0],[1,1]]},
+  {id:"hoek-c",cells:[[0,0],[0,1],[1,0]]},
+  {id:"hoek-d",cells:[[0,0],[0,1],[1,1]]},
+  {id:"vierkant",cells:[[0,0],[0,1],[1,0],[1,1]]},
+  {id:"tee-a",cells:[[0,0],[0,1],[0,2],[1,1]]},
+  {id:"tee-b",cells:[[0,1],[1,0],[1,1],[1,2]]},
+  {id:"tee-c",cells:[[0,0],[1,0],[2,0],[1,1]]},
+  {id:"tee-d",cells:[[0,1],[1,0],[1,1],[2,1]]}
+];
+function blokShape(id){
+  return BLOK_SHAPES.filter(function(s){ return s.id===id; })[0];
+}
+function blokPiece(shapeId,color){
+  var shape=blokShape(shapeId), w=0, h=0;
+  shape.cells.forEach(function(cell){
+    if(cell[1]+1>w) w=cell[1]+1;
+    if(cell[0]+1>h) h=cell[0]+1;
+  });
+  return {shape:shape,cells:shape.cells,w:w,h:h,color:color};
+}
+function gameBlokken(){
+  var N=8, STAR_LINES=2;
+  var board, tray, selected=null, linesDone=0, busy=false;
+  var cellEls=[];
+
+  /* Startbord: de onderste twee rijen zijn bijna vol, met een
+     vierkant gat in het midden. Zo kan Lia meteen een blok
+     plaatsen dat twee rijen laat verdwijnen en ziet ze direct
+     hoe het spel werkt. */
+  function starterBoard(){
+    var b=[], r, c;
+    for(r=0;r<N;r++){ b.push([]); for(c=0;c<N;c++) b[r].push(null); }
+    for(r=6;r<8;r++){
+      for(c=0;c<N;c++){
+        if(c===3||c===4) continue;
+        b[r][c]=COLORS[(r*3+c)%COLORS.length];
+      }
+    }
+    b[5][0]=COLORS[3]; b[5][7]=COLORS[1];
+    return b;
+  }
+  function starterTray(){
+    return shuffle([
+      blokPiece("vierkant",COLORS[4]),
+      blokPiece("domino-h",COLORS[1]),
+      blokPiece("hoek-a",COLORS[3])
+    ]);
+  }
+  function randomPiece(){
+    /* Kleine vormen komen vaker voor: makkelijk te plaatsen. */
+    var pool=["een","een","domino-h","domino-h","domino-v","domino-v",
+      "lijn3-h","lijn3-v","hoek-a","hoek-b","hoek-c","hoek-d",
+      "vierkant","vierkant","tee-a","tee-b","tee-c","tee-d"];
+    return blokPiece(pick(pool),pick(COLORS));
+  }
+  function fits(piece,r,c){
+    for(var i=0;i<piece.cells.length;i++){
+      var rr=r+piece.cells[i][0], cc=c+piece.cells[i][1];
+      if(rr<0||rr>=N||cc<0||cc>=N||board[rr][cc]) return false;
+    }
+    return true;
+  }
+  function anyFit(piece){
+    for(var r=0;r<N;r++) for(var c=0;c<N;c++) if(fits(piece,r,c)) return true;
+    return false;
+  }
+  /* Vergevingsgezind mikken: zoek rond het bedoelde plekje naar
+     de dichtstbijzijnde plek waar het blok wél past, zodat een
+     vingertje dat net naast het vakje landt toch slaagt. Het
+     spookvoorbeeld op het bord toont vooraf waar het landt. */
+  function findBest(piece,anchorR,anchorC){
+    var offsets=[], dr, dc;
+    for(dr=-2;dr<=2;dr++) for(dc=-2;dc<=2;dc++) offsets.push([dr,dc]);
+    offsets.sort(function(a,b){
+      return (a[0]*a[0]+a[1]*a[1])-(b[0]*b[0]+b[1]*b[1]);
+    });
+    for(var i=0;i<offsets.length;i++){
+      var r=anchorR+offsets[i][0], c=anchorC+offsets[i][1];
+      if(fits(piece,r,c)) return {r:r,c:c};
+    }
+    return null;
+  }
+  function newTray(){
+    /* Altijd minstens één blok dat echt past, anders voelt het
+       als vastzitten in plaats van spelen. */
+    for(var tries=0;tries<24;tries++){
+      var t=[randomPiece(),randomPiece(),randomPiece()];
+      if(t.some(anyFit)){ tray=t; return; }
+    }
+    tray=[blokPiece("een",pick(COLORS)),randomPiece(),randomPiece()];
+  }
+
+  stage.innerHTML=
+    '<div class="prompt"><span>Sleep de blokken in het bord! 🧱</span></div>'+
+    '<div id="blokProgress"></div>'+
+    '<div class="blok-wrap">'+
+      '<div class="blok-board" id="blokBoard" role="group" aria-label="Blokkenbord"></div>'+
+      '<div class="blok-tray-wrap">'+
+        '<p class="tray-label">Sleep een blok, of tik op een blok en dan op het bord</p>'+
+        '<div class="blok-tray" id="blokTray"></div>'+
+        '<p class="blok-msg" id="blokMsg" aria-live="polite"></p>'+
+      '</div>'+
+    '</div>';
+
+  var boardEl=$("#blokBoard",stage), trayEl=$("#blokTray",stage);
+  var msgEl=$("#blokMsg",stage), progressEl=$("#blokProgress",stage);
+  var cellsHtml="";
+  for(var r0=0;r0<N;r0++) for(var c0=0;c0<N;c0++){
+    cellsHtml+='<button class="blok-cell" data-r="'+r0+'" data-c="'+c0+
+      '" aria-label="vakje"><span class="fill"></span></button>';
+  }
+  boardEl.innerHTML=cellsHtml;
+  cellEls=$$(".blok-cell",boardEl);
+
+  function renderProgress(){
+    progressEl.innerHTML=progressHTML(STAR_LINES,Math.min(linesDone,STAR_LINES));
+  }
+  function renderBoard(ghost,ghostColor,justPlaced,clearing){
+    for(var r=0;r<N;r++) for(var c=0;c<N;c++){
+      var el=cellEls[r*N+c], fill=el.firstChild, key=r+","+c;
+      el.className="blok-cell";
+      if(clearing && clearing[key]){
+        el.className+=" clearing";
+        fill.style.background=board[r][c] ? board[r][c].c : "transparent";
+      }else if(board[r][c]){
+        fill.style.background=board[r][c].c;
+        if(justPlaced && justPlaced[key]) el.className+=" just-placed";
+      }else if(ghost && ghost[key]){
+        el.className+=" ghost";
+        fill.style.background=ghostColor.c;
+      }else{
+        fill.style.background="transparent";
+      }
+    }
+  }
+  function pieceGridHTML(piece){
+    var filled={}, r, c, html="";
+    piece.cells.forEach(function(cell){ filled[cell[0]+","+cell[1]]=true; });
+    for(r=0;r<piece.h;r++) for(c=0;c<piece.w;c++){
+      html+='<span class="blok-mini'+(filled[r+","+c]?"":" empty")+
+        '" style="background:'+piece.color.c+'"></span>';
+    }
+    return '<span class="blok-piece-grid" style="grid-template-columns:repeat('+
+      piece.w+',auto)">'+html+"</span>";
+  }
+  function renderTray(){
+    trayEl.innerHTML=tray.map(function(piece,i){
+      if(!piece) return '<div class="blok-slot" aria-hidden="true"></div>';
+      return '<div class="blok-slot"><button class="blok-piece'+
+        (selected===i?" selected":"")+'" data-i="'+i+
+        '" data-shape="'+piece.shape.id+'" data-color="'+piece.color.n+
+        '" aria-label="'+piece.color.n+' blok">'+pieceGridHTML(piece)+
+        "</button></div>";
+    }).join("");
+    $$(".blok-piece",trayEl).forEach(bindPiece);
+  }
+  function setMsg(text){ msgEl.textContent=text||""; }
+
+  function afterPlace(){
+    if(tray.every(function(p){ return !p; })){
+      newTray(); renderTray();
+    }
+    var remaining=tray.filter(function(p){ return !!p; });
+    if(remaining.length && !remaining.some(anyFit)){
+      cleanupParty();
+    }
+  }
+  /* Geen enkel blok past nog: geen game-over, maar een feestje
+     en een vers bord met nieuwe blokken. */
+  function cleanupParty(){
+    busy=true; selected=null;
+    setMsg("Hoera, een nieuw bord! 🎉");
+    confetti(70); sfx("win"); speak(pick(praise));
+    var clearing={};
+    for(var r=0;r<N;r++) for(var c=0;c<N;c++) if(board[r][c]) clearing[r+","+c]=true;
+    renderBoard(null,null,null,clearing);
+    later(function(){
+      board=starterBoard(); tray=starterTray(); busy=false;
+      renderBoard(); renderTray();
+      later(function(){ setMsg(""); },2600);
+    },950);
+  }
+  function placePiece(idx,r,c){
+    var piece=tray[idx], justPlaced={};
+    piece.cells.forEach(function(cell){
+      board[r+cell[0]][c+cell[1]]=piece.color;
+      justPlaced[(r+cell[0])+","+(c+cell[1])]=true;
+    });
+    tray[idx]=null; selected=null;
+    renderTray();
+    sfx("pop"); confetti(12);
+
+    var fullRows=[], fullCols=[], rr, cc;
+    for(rr=0;rr<N;rr++){
+      var rowFull=true;
+      for(cc=0;cc<N;cc++) if(!board[rr][cc]) rowFull=false;
+      if(rowFull) fullRows.push(rr);
+    }
+    for(cc=0;cc<N;cc++){
+      var colFull=true;
+      for(rr=0;rr<N;rr++) if(!board[rr][cc]) colFull=false;
+      if(colFull) fullCols.push(cc);
+    }
+    var lineCount=fullRows.length+fullCols.length;
+    if(!lineCount){
+      renderBoard(null,null,justPlaced,null);
+      afterPlace();
+      return;
+    }
+    busy=true;
+    var clearing={};
+    fullRows.forEach(function(row){
+      for(var c2=0;c2<N;c2++) clearing[row+","+c2]=true;
+    });
+    fullCols.forEach(function(col){
+      for(var r2=0;r2<N;r2++) clearing[r2+","+col]=true;
+    });
+    renderBoard(null,null,justPlaced,clearing);
+    confetti(44); sfx("win"); speak(pick(praise));
+    later(function(){
+      Object.keys(clearing).forEach(function(key){
+        var parts=key.split(",");
+        board[+parts[0]][+parts[1]]=null;
+      });
+      linesDone+=lineCount;
+      renderProgress(); renderBoard();
+      busy=false;
+      if(linesDone>=STAR_LINES){
+        later(function(){
+          celebrate("Je hebt "+linesDone+" rijen weggespeeld!",
+            function(){ gameBlokken(); });
+        },420);
+      }else{
+        afterPlace();
+      }
+    },560);
+  }
+  function tryPlaceAt(idx,anchorR,anchorC,cellEl){
+    var piece=tray[idx];
+    if(!piece||busy) return false;
+    var best=findBest(piece,anchorR,anchorC);
+    if(best){ placePiece(idx,best.r,best.c); return true; }
+    if(cellEl) wrongTap(cellEl); else sfx("boing");
+    return false;
+  }
+
+  /* Tik-tik: eerst een blok aantikken, dan een vakje op het bord. */
+  cellEls.forEach(function(cellEl){
+    cellEl.addEventListener("click",function(){
+      if(busy||selected===null) return;
+      ctx();
+      var piece=tray[selected];
+      if(!piece) return;
+      var r=+cellEl.getAttribute("data-r"), c=+cellEl.getAttribute("data-c");
+      tryPlaceAt(selected,r-Math.floor((piece.h-1)/2),c-Math.floor((piece.w-1)/2),cellEl);
+    });
+  });
+
+  function bindPiece(pieceEl){
+    var idx=+pieceEl.getAttribute("data-i");
+    var startX,startY,centerX,centerY,dragging=false,moved=false;
+    var originX,originY,pitchX,pitchY,lastAnchor=null;
+    pieceEl.addEventListener("pointerdown",function(ev){
+      if(busy||!tray[idx]) return;
+      ctx();
+      startX=ev.clientX; startY=ev.clientY; dragging=true; moved=false;
+      lastAnchor=null;
+      var rect=pieceEl.getBoundingClientRect();
+      centerX=rect.left+rect.width/2; centerY=rect.top+rect.height/2;
+      var first=cellEls[0].getBoundingClientRect();
+      var second=cellEls[1].getBoundingClientRect();
+      var below=cellEls[N].getBoundingClientRect();
+      originX=first.left; originY=first.top;
+      pitchX=second.left-first.left; pitchY=below.top-first.top;
+      try{ pieceEl.setPointerCapture(ev.pointerId); }catch(e){}
+      pieceEl.style.zIndex=20;
+    });
+    pieceEl.addEventListener("pointermove",function(ev){
+      if(!dragging||busy) return;
+      var dx=ev.clientX-startX, dy=ev.clientY-startY;
+      if(Math.abs(dx)+Math.abs(dy)>12) moved=true;
+      if(!moved) return;
+      /* Het blok zweeft boven het vingertje, zodat Lia ziet waar
+         het heen gaat in plaats van eronder te verdwijnen. */
+      pieceEl.style.transform="translate("+dx+"px,"+(dy-58)+"px) scale(1.12)";
+      var piece=tray[idx];
+      if(!piece) return;
+      var pointX=centerX+dx, pointY=centerY+dy-58;
+      /* Middelpunt van het blok naar het dichtstbijzijnde anker:
+         zo landt ook een even vorm (2x2) precies waar hij zweeft. */
+      var anchorC=Math.round((pointX-originX)/pitchX-piece.w/2);
+      var anchorR=Math.round((pointY-originY)/pitchY-piece.h/2);
+      lastAnchor={r:anchorR,c:anchorC};
+      var best=findBest(piece,anchorR,anchorC);
+      if(best){
+        var ghost={};
+        piece.cells.forEach(function(cell){
+          ghost[(best.r+cell[0])+","+(best.c+cell[1])]=true;
+        });
+        renderBoard(ghost,piece.color,null,null);
+      }else{
+        renderBoard();
+      }
+    });
+    function endDrag(ev,cancelled){
+      if(!dragging) return;
+      dragging=false;
+      pieceEl.style.zIndex=3;
+      pieceEl.style.transform="";
+      renderBoard();
+      if(cancelled||busy) return;
+      if(!moved){
+        /* Tik: blok kiezen, stem noemt de kleur. */
+        selected=idx; renderTray(); sfx("tap");
+        if(tray[idx]) speak("kleur-"+tray[idx].color.n);
+        return;
+      }
+      if(lastAnchor && tryPlaceAt(idx,lastAnchor.r,lastAnchor.c,null)) return;
+      sfx("boing");
+      pieceEl.classList.remove("wiggle"); void pieceEl.offsetWidth;
+      pieceEl.classList.add("wiggle");
+    }
+    pieceEl.addEventListener("pointerup",function(ev){ endDrag(ev,false); });
+    pieceEl.addEventListener("pointercancel",function(ev){ endDrag(ev,true); });
+  }
+
+  board=starterBoard();
+  tray=starterTray();
+  renderProgress(); renderBoard(); renderTray();
+  scrollIntoPlay(boardEl);
+}
+
 /* ================= menu + router ================= */
 var GAMES=[
   {id:"dieren",title:"Dieren tikken",emo:"🦁",sub:"tik & luister",g:"g-orange",b:"b-orange",init:gameDieren},
@@ -3885,6 +4303,7 @@ var GAMES=[
   {id:"grootklein",title:"Groot & klein",emo:"🦒",sub:"wie is het grootst?",g:"g-yellow",b:"b-yellow",init:gameGrootKlein},
   {id:"fruit",title:"Fruit sorteren",emo:"🍓",sub:"in de juiste mand",g:"g-red",b:"b-red",init:gameFruit},
   {id:"puzzel",title:"Puzzel maken",emo:"🧩",sub:"9 puzzels, 4 tot 32 stukjes",g:"g-blue",b:"b-blue",init:function(){gamePuzzel(4,"huis");}},
+  {id:"blokken",title:"Blokken stapelen",emo:"🧱",sub:"sleep de blokken",g:"g-teal",b:"b-teal",init:gameBlokken},
   {id:"prinses",title:"Prinsessen aankleden",emo:"👑",sub:"5 prinsessen, jurken & magie",g:"g-pink",b:"b-pink",init:gamePrinses},
   {id:"winkel",title:"Sterrenwinkeltje",emo:"🛍️",sub:"koop iets fantastisch",g:"g-yellow",b:"b-yellow",init:gameWinkel}
 ];
