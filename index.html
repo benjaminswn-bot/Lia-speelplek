@@ -695,7 +695,19 @@ img{-webkit-user-drag:none;user-drag:none}
   touch-action:none;position:relative;z-index:3;min-height:64px;min-width:64px;
 }
 .blok-piece.selected{outline:5px solid var(--yellow);background:rgba(255,201,60,.24)}
+.blok-piece.unfit{opacity:.38;filter:grayscale(.55)}
+.blok-score-row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.blok-score{
+  font-size:clamp(22px,4.5vw,32px);font-weight:800;color:#fff;
+  background:linear-gradient(#ffb02e,#ff8a1e);border:4px solid #fff;border-radius:999px;
+  padding:4px 24px 7px;box-shadow:0 8px 18px rgba(45,58,95,.22);
+}
+.blok-score.bump{animation:blokScoreBump .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes blokScoreBump{40%{transform:scale(1.16) rotate(-2deg)}}
+.blok-lines{font-size:clamp(19px,4vw,26px);font-weight:800;color:var(--ink)}
 .blok-piece-grid{display:grid;gap:4px;pointer-events:none;justify-content:center}
+.blok-piece-grid.wide .blok-mini{width:19px;height:19px}
+.blok-piece-grid.xwide .blok-mini{width:15px;height:15px}
 .blok-mini{
   width:24px;height:24px;border-radius:24%;
   box-shadow:inset 0 -5px 8px rgba(0,0,0,.18),inset 0 5px 8px rgba(255,255,255,.45),0 4px 6px rgba(45,58,95,.2);
@@ -710,7 +722,14 @@ img{-webkit-user-drag:none;user-drag:none}
   .blok-tray-wrap{max-width:700px}
   .blok-slot{min-height:150px}
   .blok-mini{width:42px;height:42px}
+  .blok-piece-grid.wide .blok-mini{width:33px;height:33px}
+  .blok-piece-grid.xwide .blok-mini{width:27px;height:27px}
   .blok-piece{padding:14px}
+}
+/* iPad portret: bord iets kleiner, zodat bord én de drie
+   blokken tegelijk in beeld staan zonder scrollen. */
+@media(min-width:700px) and (orientation:portrait){
+  .blok-board{width:520px;width:min(600px,44vh);width:min(600px,44dvh)}
 }
 /* iPad landschap: bord links, blokken ernaast in een kolom, zodat
    alles tegelijk in beeld staat zonder scrollen. */
@@ -1060,7 +1079,7 @@ img{-webkit-user-drag:none;user-drag:none}
       <li><b>Muziek:</b> de piano heeft twee octaven (15 witte en 10 zwarte toetsen) met echte pianoklank en notennamen (do, re, mi &hellip;) op de toetsen. In de leermodus <b>&ldquo;Liedje leren&rdquo;</b> speelt Lia stap voor stap <i>Vader Jacob</i>, <i>Altijd is Kortjakje ziek</i>, <i>Slaap kindje slaap</i>, <i>Olifantje in het bos</i>, <i>Hoofd, schouders, knie en teen</i>, <i>Lang zal ze leven</i>, <i>De wielen van de bus</i> en <i>Ik zag twee beren</i> na: de volgende toets licht op met een pijltje, eerst kan ze het liedje beluisteren, en aan het einde verdient ze een ster. Alle noten staan altijd tegelijk in beeld: op een iPhone of ander smal scherm in twee rijen (lage toetsen boven, hoge toetsen onder, midden-do met een sterretje in beide rijen), zodat elke toets breed genoeg blijft voor vingertjes; op tablet en desktop in één rij zoals een echte piano. Daarnaast blijven vrij spelen, xylofoon, belletjes en het volledige drumstel bestaan.</li>
       <li><b>Prinsessen aankleden:</b> vijf originele prinsessen, nu als schilderachtige, veel realistischere illustraties met natuurlijke gezichten, echt haar en stofrijke jurken — Koraal de zeemeermin met koperrood haar, Lianne met haar tot op de grond, Roos in een gele baljurk, Sterre de ijsprinses met vlecht en Nila de natuurprinses met lang donker haar. Elke prinses kan alle jurken dragen (de jurk verandert echt van kleur, met plooien en al), plus kroontjes, juwelen, schoentjes, haarversiering en magische extra's zoals vlindervleugels, een sterrensluier, een regenboogcape en een eenhoornknuffel. De gekozen kleren van elke prinses blijven bewaard op dit toestel: als Lia het spel sluit en later opnieuw opent, heeft elke prinses nog precies dezelfde outfit aan.</li>
       <li><b>Sterrenwinkeltje:</b> gewonnen sterretjes blijven bewaard op dit toestel, ook na het sluiten. Er zijn nieuwe fantastische items (gemarkeerd met &ldquo;Nieuw!&rdquo;): een zeemeerminstaart met parels, een sterrenhemeljurk, een vlinderjurk, een ijskroon met kristallen, een kristallen hartketting, magische schoentjes, vlindervleugels, een sterrensluier, een regenboogcape en een eenhoornknuffel — allemaal meteen te gebruiken bij de prinsessen — plus draken- en zeemeerminstickers en gouden en zilveren tekenkleur. Aankopen blijven ook bewaard.</li>
-      <li><b>Blokken stapelen:</b> een rustig blokkenspel zonder vallende blokken of tijdsdruk. Lia sleept een van de drie blokvormen naar het grote bord (of tikt eerst op het blok en dan op het bord); een volle rij of kolom verdwijnt met confetti en na twee verdwenen rijen verdient ze een ster. Verliezen kan niet: past geen enkel blok meer, dan ruimt het spel vriendelijk op met een feestje en staat er een vers bord klaar.</li>
+      <li><b>Blokken stapelen:</b> echt Block Blast, maar rustig en zonder tijdsdruk — en het loopt eindeloos door. Elke blokvorm is helemaal in één kleur. Lia sleept een van de drie blokken naar het grote bord (of tikt eerst op het blok en dan op het bord); zijn de drie blokken op, dan komen er telkens drie nieuwe. Een volle rij of kolom verdwijnt met confetti en punten, en om de twee verdwenen rijen verdient ze tussendoor een ster zonder dat het spel stopt. Verliezen kan niet: past geen enkel blok meer, dan ruimt het spel vriendelijk op met een feestje en loopt het daarna door op een vers bord.</li>
       <li>Met de blauwe luidsprekerknop in elk spel hoort Lia de opdracht opnieuw.</li>
       <li>Bij <b>Tekenen</b> en <b>Kleurplaat</b> kun je haar werkje bewaren als afbeelding.</li>
       <li>Sterren, aankopen en de outfits van de prinsessen worden alleen op dit toestel bewaard, maar wel <b>drievoudig</b> (in de browseropslag, in een kleine database en in een cookie). Bij het openen herstelt de speelplek zichzelf uit de nieuwste kopie, dus ook als Safari één bewaarplek wist, blijven sterretjes en gekochte spulletjes staan. Op een ander toestel begint ze wel opnieuw. Belangrijk op iPad/iPhone: een Safari-tabblad en het beginscherm-icoontje hebben elk hun eigen bewaarplek — open de speelplek dus altijd op dezelfde manier, liefst via het icoontje, en wis geen websitegegevens van de speelplek.</li>
@@ -3938,15 +3957,19 @@ function gamePrinses(){
 }
 
 /* ================= Blokken stapelen =================
-   Block Blast op peutermaat: geen vallende blokken en geen
-   tijdsdruk. Lia sleept een van de drie blokvormen naar het
-   8x8-bord (of tikt eerst op het blok en dan op het bord).
-   Een volle rij of kolom verdwijnt met confetti; na twee
-   verdwenen rijen verdient ze een ster, net als in de andere
-   spelletjes. Verliezen kan niet: past geen enkel blok meer,
-   dan ruimt het spel vriendelijk op met een feestje en staat
-   er meteen een vers bord klaar. De stem gebruikt alleen
-   bestaande fragmenten (kleurnamen, aanmoediging, lof). */
+   Echt Block Blast, maar op peutermaat: geen vallende blokken
+   en geen tijdsdruk, en het spel loopt eindeloos door. Lia
+   sleept een van de drie blokvormen naar het 8x8-bord (of tikt
+   eerst op het blok en dan op het bord); zijn de drie blokken
+   op, dan komen er meteen drie nieuwe. Elke vorm is helemaal
+   in één kleur, zoals in het echte spel. Een volle rij of
+   kolom verdwijnt met confetti en punten; om de twee verdwenen
+   rijen verdient ze tussendoor een ster, zonder dat het spel
+   stopt of een eindscherm toont. Verliezen kan niet: past geen
+   enkel blok meer, dan ruimt het spel vriendelijk op met een
+   feestje en loopt het daarna gewoon door op een vers bord.
+   De stem gebruikt alleen bestaande fragmenten (kleurnamen,
+   aanmoediging, lof). */
 var BLOK_SHAPES=[
   {id:"een",cells:[[0,0]]},
   {id:"domino-h",cells:[[0,0],[0,1]]},
@@ -3961,7 +3984,19 @@ var BLOK_SHAPES=[
   {id:"tee-a",cells:[[0,0],[0,1],[0,2],[1,1]]},
   {id:"tee-b",cells:[[0,1],[1,0],[1,1],[1,2]]},
   {id:"tee-c",cells:[[0,0],[1,0],[2,0],[1,1]]},
-  {id:"tee-d",cells:[[0,1],[1,0],[1,1],[2,1]]}
+  {id:"tee-d",cells:[[0,1],[1,0],[1,1],[2,1]]},
+  {id:"lijn4-h",cells:[[0,0],[0,1],[0,2],[0,3]]},
+  {id:"lijn4-v",cells:[[0,0],[1,0],[2,0],[3,0]]},
+  {id:"lijn5-h",cells:[[0,0],[0,1],[0,2],[0,3],[0,4]]},
+  {id:"lijn5-v",cells:[[0,0],[1,0],[2,0],[3,0],[4,0]]},
+  {id:"rechthoek-h",cells:[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]]},
+  {id:"rechthoek-v",cells:[[0,0],[0,1],[1,0],[1,1],[2,0],[2,1]]},
+  {id:"groot-vierkant",cells:[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]]},
+  {id:"el-a",cells:[[0,0],[1,0],[2,0],[2,1],[2,2]]},
+  {id:"el-b",cells:[[0,2],[1,2],[2,0],[2,1],[2,2]]},
+  {id:"el-c",cells:[[0,0],[0,1],[0,2],[1,0],[2,0]]},
+  {id:"el-d",cells:[[0,0],[0,1],[0,2],[1,2],[2,2]]},
+  {id:"plus",cells:[[0,1],[1,0],[1,1],[1,2],[2,1]]}
 ];
 function blokShape(id){
   return BLOK_SHAPES.filter(function(s){ return s.id===id; })[0];
@@ -3976,37 +4011,42 @@ function blokPiece(shapeId,color){
 }
 function gameBlokken(){
   var N=8, STAR_LINES=2;
-  var board, tray, selected=null, linesDone=0, busy=false;
+  var board, tray, selected=null, busy=false;
+  var linesDone=0, linesSinceStar=0, score=0;
   var cellEls=[];
 
-  /* Startbord: de onderste twee rijen zijn bijna vol, met een
-     vierkant gat in het midden. Zo kan Lia meteen een blok
-     plaatsen dat twee rijen laat verdwijnen en ziet ze direct
-     hoe het spel werkt. */
+  /* Licht gevuld startbord, zoals een spel dat al even bezig
+     is: twee bijna volle rijen onderaan, elk in stukken van één
+     kleur (alsof er al blokken liggen). Met de eerste drie
+     blokken kan Lia beide rijen laten verdwijnen — en daarna
+     loopt het spel gewoon door, het is niet klaar. */
   function starterBoard(){
     var b=[], r, c;
     for(r=0;r<N;r++){ b.push([]); for(c=0;c<N;c++) b[r].push(null); }
-    for(r=6;r<8;r++){
-      for(c=0;c<N;c++){
-        if(c===3||c===4) continue;
-        b[r][c]=COLORS[(r*3+c)%COLORS.length];
-      }
-    }
-    b[5][0]=COLORS[3]; b[5][7]=COLORS[1];
+    for(c=2;c<N;c++) b[6][c]=COLORS[4];            /* roze rij, gat van 2 links */
+    for(c=0;c<3;c++) b[7][c]=COLORS[3];            /* groen stuk links */
+    for(c=6;c<N;c++) b[7][c]=COLORS[5];            /* oranje stuk rechts, gat van 3 */
     return b;
   }
   function starterTray(){
     return shuffle([
-      blokPiece("vierkant",COLORS[4]),
-      blokPiece("domino-h",COLORS[1]),
-      blokPiece("hoek-a",COLORS[3])
+      blokPiece("lijn3-h",COLORS[0]),
+      blokPiece("domino-h",COLORS[2]),
+      blokPiece("vierkant",COLORS[6])
     ]);
   }
   function randomPiece(){
-    /* Kleine vormen komen vaker voor: makkelijk te plaatsen. */
+    /* Kleine vormen komen het vaakst voor: makkelijk te
+       plaatsen voor peutervingers. De grote Block Blast-vormen
+       (lijn van 4 of 5, rechthoek, groot vierkant, L, plus)
+       komen af en toe voorbij, zodat het echt aanvoelt. */
     var pool=["een","een","domino-h","domino-h","domino-v","domino-v",
-      "lijn3-h","lijn3-v","hoek-a","hoek-b","hoek-c","hoek-d",
-      "vierkant","vierkant","tee-a","tee-b","tee-c","tee-d"];
+      "lijn3-h","lijn3-h","lijn3-v","lijn3-v",
+      "hoek-a","hoek-b","hoek-c","hoek-d",
+      "vierkant","vierkant","tee-a","tee-b","tee-c","tee-d",
+      "lijn4-h","lijn4-v","lijn5-h","lijn5-v",
+      "rechthoek-h","rechthoek-v","groot-vierkant",
+      "el-a","el-b","el-c","el-d","plus"];
     return blokPiece(pick(pool),pick(COLORS));
   }
   function fits(piece,r,c){
@@ -4037,18 +4077,24 @@ function gameBlokken(){
     return null;
   }
   function newTray(){
-    /* Altijd minstens één blok dat echt past, anders voelt het
-       als vastzitten in plaats van spelen. */
-    for(var tries=0;tries<24;tries++){
+    /* Zoals in Block Blast komen er telkens drie nieuwe blokken.
+       Altijd minstens één klein blok dat echt past, anders voelt
+       het als vastzitten in plaats van spelen. */
+    for(var tries=0;tries<40;tries++){
       var t=[randomPiece(),randomPiece(),randomPiece()];
-      if(t.some(anyFit)){ tray=t; return; }
+      var smallFits=t.some(function(p){ return p.cells.length<=3 && anyFit(p); });
+      if(smallFits){ tray=t; return; }
     }
     tray=[blokPiece("een",pick(COLORS)),randomPiece(),randomPiece()];
   }
 
   stage.innerHTML=
     '<div class="prompt"><span>Sleep de blokken in het bord! 🧱</span></div>'+
-    '<div id="blokProgress"></div>'+
+    '<div class="blok-score-row">'+
+      '<span class="blok-score" id="blokScore">🏆 0</span>'+
+      '<span id="blokProgress"></span>'+
+      '<span class="blok-lines" id="blokLines"></span>'+
+    '</div>'+
     '<div class="blok-wrap">'+
       '<div class="blok-board" id="blokBoard" role="group" aria-label="Blokkenbord"></div>'+
       '<div class="blok-tray-wrap">'+
@@ -4060,6 +4106,7 @@ function gameBlokken(){
 
   var boardEl=$("#blokBoard",stage), trayEl=$("#blokTray",stage);
   var msgEl=$("#blokMsg",stage), progressEl=$("#blokProgress",stage);
+  var scoreEl=$("#blokScore",stage), linesEl=$("#blokLines",stage);
   var cellsHtml="";
   for(var r0=0;r0<N;r0++) for(var c0=0;c0<N;c0++){
     cellsHtml+='<button class="blok-cell" data-r="'+r0+'" data-c="'+c0+
@@ -4069,7 +4116,15 @@ function gameBlokken(){
   cellEls=$$(".blok-cell",boardEl);
 
   function renderProgress(){
-    progressEl.innerHTML=progressHTML(STAR_LINES,Math.min(linesDone,STAR_LINES));
+    /* De stipjes tellen mee naar het volgende sterretje en
+       beginnen daarna gewoon opnieuw: het spel stopt nooit. */
+    progressEl.innerHTML=progressHTML(STAR_LINES,linesSinceStar);
+    scoreEl.textContent="🏆 "+score;
+    linesEl.textContent=linesDone ? "🧱 "+linesDone+(linesDone===1?" rij weg":" rijen weg") : "";
+  }
+  function bumpScore(){
+    scoreEl.classList.remove("bump"); void scoreEl.offsetWidth;
+    scoreEl.classList.add("bump");
   }
   function renderBoard(ghost,ghostColor,justPlaced,clearing){
     for(var r=0;r<N;r++) for(var c=0;c<N;c++){
@@ -4096,14 +4151,15 @@ function gameBlokken(){
       html+='<span class="blok-mini'+(filled[r+","+c]?"":" empty")+
         '" style="background:'+piece.color.c+'"></span>';
     }
-    return '<span class="blok-piece-grid" style="grid-template-columns:repeat('+
+    var sizeClass=piece.w>=5||piece.h>=5 ? " xwide" : (piece.w>=4||piece.h>=4 ? " wide" : "");
+    return '<span class="blok-piece-grid'+sizeClass+'" style="grid-template-columns:repeat('+
       piece.w+',auto)">'+html+"</span>";
   }
   function renderTray(){
     trayEl.innerHTML=tray.map(function(piece,i){
       if(!piece) return '<div class="blok-slot" aria-hidden="true"></div>';
       return '<div class="blok-slot"><button class="blok-piece'+
-        (selected===i?" selected":"")+'" data-i="'+i+
+        (selected===i?" selected":"")+(anyFit(piece)?"":" unfit")+'" data-i="'+i+
         '" data-shape="'+piece.shape.id+'" data-color="'+piece.color.n+
         '" aria-label="'+piece.color.n+' blok">'+pieceGridHTML(piece)+
         "</button></div>";
@@ -4113,16 +4169,19 @@ function gameBlokken(){
   function setMsg(text){ msgEl.textContent=text||""; }
 
   function afterPlace(){
+    /* De drie blokken zijn op: meteen drie nieuwe, eindeloos. */
     if(tray.every(function(p){ return !p; })){
-      newTray(); renderTray();
+      newTray();
     }
+    renderTray();
     var remaining=tray.filter(function(p){ return !!p; });
     if(remaining.length && !remaining.some(anyFit)){
       cleanupParty();
     }
   }
   /* Geen enkel blok past nog: geen game-over, maar een feestje
-     en een vers bord met nieuwe blokken. */
+     en een vers bord, waarna het spel gewoon doorloopt.
+     Score en rijen blijven staan. */
   function cleanupParty(){
     busy=true; selected=null;
     setMsg("Hoera, een nieuw bord! 🎉");
@@ -4132,7 +4191,7 @@ function gameBlokken(){
     renderBoard(null,null,null,clearing);
     later(function(){
       board=starterBoard(); tray=starterTray(); busy=false;
-      renderBoard(); renderTray();
+      renderBoard(); renderTray(); renderProgress();
       later(function(){ setMsg(""); },2600);
     },950);
   }
@@ -4143,7 +4202,8 @@ function gameBlokken(){
       justPlaced[(r+cell[0])+","+(c+cell[1])]=true;
     });
     tray[idx]=null; selected=null;
-    renderTray();
+    score+=piece.cells.length*10;
+    renderTray(); renderProgress(); bumpScore();
     sfx("pop"); confetti(12);
 
     var fullRows=[], fullCols=[], rr, cc;
@@ -4173,22 +4233,33 @@ function gameBlokken(){
     });
     renderBoard(null,null,justPlaced,clearing);
     confetti(44); sfx("win"); speak(pick(praise));
+    if(lineCount>1) setMsg(lineCount+" rijen tegelijk! 🎉");
     later(function(){
       Object.keys(clearing).forEach(function(key){
         var parts=key.split(",");
         board[+parts[0]][+parts[1]]=null;
       });
       linesDone+=lineCount;
-      renderProgress(); renderBoard();
-      busy=false;
-      if(linesDone>=STAR_LINES){
-        later(function(){
-          celebrate("Je hebt "+linesDone+" rijen weggespeeld!",
-            function(){ gameBlokken(); });
-        },420);
-      }else{
-        afterPlace();
+      linesSinceStar+=lineCount;
+      score+=lineCount*80+(lineCount-1)*40;
+      /* Om de twee verdwenen rijen een sterretje tussendoor,
+         met confetti — maar het spel loopt gewoon door, geen
+         eindscherm en geen opnieuw beginnen. */
+      var starEarned=false;
+      while(linesSinceStar>=STAR_LINES){
+        linesSinceStar-=STAR_LINES;
+        addStar(); starEarned=true;
       }
+      renderProgress(); renderBoard(); bumpScore();
+      busy=false;
+      if(starEarned){
+        confetti(60); sfx("win"); speak("star");
+        setMsg("⭐ Ster verdiend! Speel maar door!");
+        later(function(){ setMsg(""); },3000);
+      }else if(lineCount>1){
+        later(function(){ setMsg(""); },2600);
+      }
+      afterPlace();
     },560);
   }
   function tryPlaceAt(idx,anchorR,anchorC,cellEl){
